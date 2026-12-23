@@ -35,6 +35,7 @@ fn main() {
         .includes(libunwind.include_paths);
 
     build.compile("VkLayer_ALVR");
+    println!("cargo:rustc-link-lib=dl");
 
     bindgen::builder()
         .clang_arg("-xc++")
