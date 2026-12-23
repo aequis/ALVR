@@ -254,10 +254,11 @@ fn create_speaker_stream(
     audio_info.set_rate(sample_rate);
     audio_info.set_channels(channel_count);
 
+    // Keep game capture in sync with the PipeWire graph to avoid duplicated or skipped blocks.
     stream.connect(
         Direction::Input,
         None,
-        StreamFlags::AUTOCONNECT | StreamFlags::MAP_BUFFERS,
+        StreamFlags::AUTOCONNECT | StreamFlags::MAP_BUFFERS | StreamFlags::RT_PROCESS,
         &mut [Pod::from_bytes(&audio_info_to_vec(audio_info)).unwrap()],
     )?;
 
